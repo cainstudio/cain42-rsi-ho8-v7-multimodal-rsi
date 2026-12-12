@@ -1,0 +1,205 @@
+{
+  "schema": "cain42.rsi_ho8_6gen_efficiency_report.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "completed_utc": "2026-12-12T07:35:34Z",
+  "elapsed_sec": 23.73,
+  "verdict": "RSI_HO8_6GEN_EFF_PARTIAL_2_OF_4",
+  "endpoints_passed": "2/4",
+  "total_runs": 120,
+  "total_false_positives": 0,
+  "preregistration_sha256": "12de2db55d2f589d7b78c4200032ca9cb4ae5f65d5b4e41d3c0f157b7efa84ef",
+  "sectigo_tsr": {
+    "verified": true,
+    "tsa": "https://timestamp.sectigo.com",
+    "tsr_file": "RSI_HO8_6GEN_EFF_PREREGISTRATION.tsr"
+  },
+  "arm_summary": {
+    "V7_E_CONSOLIDATED_6GEN": {
+      "n_seeds": 24,
+      "gen_curve_mean": [
+        0.234375,
+        0.504167,
+        0.723958,
+        0.817708,
+        0.888542,
+        0.891667
+      ],
+      "gen1_mean": 0.234375,
+      "gen6_mean": 0.891667,
+      "mean_compounding_gain": 0.657292,
+      "mean_total_ops": 52770.75,
+      "mean_meta_ops": 13836.46,
+      "mean_eval_ops": 38934.29,
+      "cap_per_1k_ops": 0.016897,
+      "total_false_positives": 0
+    },
+    "V6_L5_EXPANDED_6GEN": {
+      "n_seeds": 24,
+      "gen_curve_mean": [
+        0.208333,
+        0.421875,
+        0.563542,
+        0.7,
+        0.744792,
+        0.798958
+      ],
+      "gen1_mean": 0.208333,
+      "gen6_mean": 0.798958,
+      "mean_compounding_gain": 0.590625,
+      "mean_total_ops": 56796.0,
+      "mean_meta_ops": 30875.71,
+      "mean_eval_ops": 25920.29,
+      "cap_per_1k_ops": 0.014067,
+      "total_false_positives": 0
+    },
+    "V5_L4_EXPANDED_6GEN": {
+      "n_seeds": 24,
+      "gen_curve_mean": [
+        0.219792,
+        0.354167,
+        0.458333,
+        0.573958,
+        0.635417,
+        0.713542
+      ],
+      "gen1_mean": 0.219792,
+      "gen6_mean": 0.713542,
+      "mean_compounding_gain": 0.49375,
+      "mean_total_ops": 54804.08,
+      "mean_meta_ops": 29624.79,
+      "mean_eval_ops": 25179.29,
+      "cap_per_1k_ops": 0.01302,
+      "total_false_positives": 0
+    },
+    "FIRST_ORDER_STATIC_P0_6GEN": {
+      "n_seeds": 24,
+      "gen_curve_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen1_mean": 0.0,
+      "gen6_mean": 0.0,
+      "mean_compounding_gain": 0.0,
+      "mean_total_ops": 6912.0,
+      "mean_meta_ops": 0.0,
+      "mean_eval_ops": 6912.0,
+      "cap_per_1k_ops": 0.0,
+      "total_false_positives": 0
+    },
+    "UNIVERSAL_MM_CM_NONREC_6GEN": {
+      "n_seeds": 24,
+      "gen_curve_mean": [
+        0.396875,
+        0.420833,
+        0.390625,
+        0.377083,
+        0.377083,
+        0.390625
+      ],
+      "gen1_mean": 0.396875,
+      "gen6_mean": 0.390625,
+      "mean_compounding_gain": -0.00625,
+      "mean_total_ops": 68602.29,
+      "mean_meta_ops": 0.0,
+      "mean_eval_ops": 68602.29,
+      "cap_per_1k_ops": 0.005694,
+      "total_false_positives": 0
+    }
+  },
+  "primary_endpoints": {
+    "G1_V7E_6GEN_COMPOUNDING": {
+      "a": "V7_E_GEN6",
+      "b": "V7_E_GEN1",
+      "mean_a": 0.891667,
+      "mean_b": 0.234375,
+      "diff": 0.657292,
+      "ci95": [
+        0.593982,
+        0.720602
+      ],
+      "p_raw": 1.1828764561072243e-102,
+      "wins_losses_ties": [
+        24,
+        0,
+        0
+      ],
+      "fp_a": 0,
+      "p_holm": 0.0,
+      "passed": true
+    },
+    "G2_V7E_vs_V6_SOLVE_AND_COMPUTE": {
+      "a": "V7_E_CONSOLIDATED_6GEN",
+      "b": "V6_L5_EXPANDED_6GEN",
+      "mean_a": 0.891667,
+      "mean_b": 0.798958,
+      "diff": 0.092708,
+      "ci95": [
+        0.010482,
+        0.174935
+      ],
+      "p_raw": 0.009830707374878482,
+      "wins_losses_ties": [
+        15,
+        7,
+        2
+      ],
+      "ops_a": 52770.75,
+      "ops_b": 56796.0,
+      "ops_ratio": 0.9291,
+      "fp_a": 0,
+      "p_holm": 0.00983071,
+      "passed": false
+    },
+    "G3_V7E_vs_V5_SOLVE_AND_COMPUTE": {
+      "a": "V7_E_CONSOLIDATED_6GEN",
+      "b": "V5_L4_EXPANDED_6GEN",
+      "mean_a": 0.891667,
+      "mean_b": 0.713542,
+      "diff": 0.178125,
+      "ci95": [
+        0.124621,
+        0.231629
+      ],
+      "p_raw": 2.827422078785061e-12,
+      "wins_losses_ties": [
+        20,
+        1,
+        3
+      ],
+      "ops_a": 52770.75,
+      "ops_b": 54804.08,
+      "ops_ratio": 0.9629,
+      "fp_a": 0,
+      "p_holm": 0.0,
+      "passed": false
+    },
+    "G4_V7E_vs_CM_SOLVE_AND_COMPUTE": {
+      "a": "V7_E_CONSOLIDATED_6GEN",
+      "b": "UNIVERSAL_MM_CM_NONREC_6GEN",
+      "mean_a": 0.891667,
+      "mean_b": 0.390625,
+      "diff": 0.501042,
+      "ci95": [
+        0.436293,
+        0.56579
+      ],
+      "p_raw": 5.3941163956066216e-58,
+      "wins_losses_ties": [
+        24,
+        0,
+        0
+      ],
+      "ops_a": 52770.75,
+      "ops_b": 68602.29,
+      "ops_ratio": 0.7692,
+      "fp_a": 0,
+      "p_holm": 0.0,
+      "passed": true
+    }
+  }
+}

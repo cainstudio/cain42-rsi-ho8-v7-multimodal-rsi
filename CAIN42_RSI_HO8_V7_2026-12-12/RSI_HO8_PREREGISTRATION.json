@@ -1,0 +1,208 @@
+{
+  "schema": "cain42.rsi_ho8_multimodal_preregistration.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "created_utc": "2026-12-12T07:34:25Z",
+  "drand_beacon": {
+    "source": "drand_public_latest",
+    "round": 6720994,
+    "randomness": "d1e0a3e3dd714550c34e86b26b70423aec2a8718a3452083d5ac7aa30b6e8bf5"
+  },
+  "n_seeds": 24,
+  "seeds": [
+    3521160163,
+    3521161172,
+    3521162181,
+    3521163190,
+    3521164199,
+    3521165208,
+    3521166217,
+    3521167226,
+    3521168235,
+    3521169244,
+    3521170253,
+    3521171262,
+    3521172271,
+    3521173280,
+    3521174289,
+    3521175298,
+    3521176307,
+    3521177316,
+    3521178325,
+    3521179334,
+    3521180343,
+    3521181352,
+    3521182361,
+    3521183370
+  ],
+  "n_gens": 6,
+  "task_budget": 650,
+  "meta_budget_per_gen": 5200,
+  "library_empty_invariant": true,
+  "arms": [
+    "V7_E_CONSOLIDATED_V7",
+    "V7_A_AUTO_SYNERGY",
+    "V7_B_BUDGET_PACED",
+    "V7_C_MODALITY_DIAG",
+    "V7_D_BACKWARD_PRUNER",
+    "ABL_NO_AUTO_SYNERGY",
+    "ABL_NO_BUDGET_PACER",
+    "ABL_NO_MODALITY_DIAG",
+    "ABL_NO_BACKWARD_PRUNER",
+    "V6_L5_EXPANDED_13L",
+    "V6_NATIVE_1D_BASELINE",
+    "V5_L4_EXPANDED_13L",
+    "V4_L3_EXPANDED_13L",
+    "RANDOM_META",
+    "UNIVERSAL_MM_CM_NONREC"
+  ],
+  "v7_architecture_specs": {
+    "V7_A_AUTO_SYNERGY_DISCOVERER": {
+      "name": "V7_A_AUTO_SYNERGY_DISCOVERER",
+      "level": 6,
+      "hardcoded_bundles": false,
+      "new_mechanism": "Online pairwise/triple synergy discovery from single-lever screening residuals (zero hardcoded lever bundles).",
+      "limitation_addressed": "HO7-AUDIT-01: V6's L5 controller relied on an operator-specified 4-lever Regime-A bundle.",
+      "falsifiable_prediction": "Discovers nonlinear multi-lever couplings online and beats greedy 1-lever meta-search by >= +0.10 on multimodal + 1D unseen benchmarks.",
+      "expected_compute_cost": "Moderate (~15-25k meta+eval ops across 6 gens; extra 2-probe synergy screening when 1-lever plateau occurs).",
+      "potential_failure_modes": [
+        "Premature pairwise explosion on noisy probes",
+        "Wasted screening ops when 1-lever lifts already exist"
+      ],
+      "measurable_advantage": "Breaks compositional synergy barriers autonomously without any operator-specified bundle.",
+      "disproving_experiment": "Leave-one-out ablation (-auto_synergy) shows <= 0.02 solve drop on unseen 1D+multimodal tasks.",
+      "flags": {
+        "auto_synergy": true,
+        "budget_pacer": false,
+        "modality_diag": false,
+        "backward_pruner": false
+      }
+    },
+    "V7_B_BUDGET_PACED_SCHEDULER": {
+      "name": "V7_B_BUDGET_PACED_SCHEDULER",
+      "level": 6,
+      "hardcoded_bundles": false,
+      "new_mechanism": "Marginal-utility-per-1k-ops scheduling + per-modality probe memoization + adaptive diminishing-budget plateau early-stop.",
+      "limitation_addressed": "HO7-AUDIT-03: V6 overspent V5 by 1.337x and V4 by 1.250x actual ops in RSI-HO7-6GEN.",
+      "falsifiable_prediction": "Reduces total 6-generation actual ops to <= 0.85x of V6 and <= 0.85x of Universal CM Non-Recursive.",
+      "expected_compute_cost": "Low (~12-22k total ops across 6 gens via memoization and early plateau stop).",
+      "potential_failure_modes": [
+        "Early stopping before discovering late-stage high-tier levers",
+        "Over-favoring cheap low-impact levers"
+      ],
+      "measurable_advantage": "Highest capability per 1k actual ops; strictly resolves V6's compute overshoot.",
+      "disproving_experiment": "Removing budget_pacer fails to increase total actual ops by >= 15%, or budget_pacer loses > 0.05 solve rate.",
+      "flags": {
+        "auto_synergy": false,
+        "budget_pacer": true,
+        "modality_diag": false,
+        "backward_pruner": false
+      }
+    },
+    "V7_C_MODALITY_SELF_DIAGNOSER": {
+      "name": "V7_C_MODALITY_SELF_DIAGNOSER",
+      "level": 6,
+      "hardcoded_bundles": false,
+      "new_mechanism": "Runtime structural-type failure telemetry (zero domain names) with 1-probe per-failing-modality diagnostic triage.",
+      "limitation_addressed": "HO7-AUDIT-02: V6 had no mechanism to detect non-1D-list input type failures and wasted full-probe budgets.",
+      "falsifiable_prediction": "Detects failing input AST modalities online and unlocks 2D grids, recursive trees, and strings in <= 3 generations at low op cost.",
+      "expected_compute_cost": "Low-to-moderate (1-probe diagnostic triage per failing input type costs ~15-60 ops instead of full 8-probe eval).",
+      "potential_failure_modes": [
+        "Under-investing in 1D compositional synergies once non-list modalities pass"
+      ],
+      "measurable_advantage": "Rapid cold-start cross-modality generalization without ever inspecting domain names.",
+      "disproving_experiment": "Leave-one-out ablation (-modality_diag) achieves equal non-list solve rate at equal ops.",
+      "flags": {
+        "auto_synergy": false,
+        "budget_pacer": false,
+        "modality_diag": true,
+        "backward_pruner": false
+      }
+    },
+    "V7_D_FORWARD_BACKWARD_PRUNER": {
+      "name": "V7_D_FORWARD_BACKWARD_PRUNER",
+      "level": 6,
+      "hardcoded_bundles": false,
+      "new_mechanism": "Two-phase forward lever acquisition followed by causal backward ablation pass pruning zero-lift / ops-bloating levers.",
+      "limitation_addressed": "Monotonic lever bloat across multi-generation horizons that degrades evaluation compute efficiency.",
+      "falsifiable_prediction": "Prunes redundant active levers to reduce downstream evaluation ops while preserving unseen solve rate (0 FP).",
+      "expected_compute_cost": "Moderate during pruning pass; saves evaluation ops in later generations and deployment.",
+      "potential_failure_modes": [
+        "Over-pruning a lever that appears neutral on small probes but is critical on unseen tasks (tested honestly!)"
+      ],
+      "measurable_advantage": "Parsimonious, causally minimal active mechanism sets.",
+      "disproving_experiment": "Backward pruning degrades unseen solve rate by > 0.03 or fails to reduce active levers / ops.",
+      "flags": {
+        "auto_synergy": false,
+        "budget_pacer": false,
+        "modality_diag": false,
+        "backward_pruner": true
+      }
+    },
+    "V7_E_CONSOLIDATED_V7": {
+      "name": "V7_E_CONSOLIDATED_V7",
+      "level": 6,
+      "hardcoded_bundles": false,
+      "new_mechanism": "Unified Online Auto-Synergy + Budget-Paced Marginal-Utility Scheduler + Modality Self-Diagnoser + Conservative Backward Causal Pruner (ZERO hardcoded bundles).",
+      "limitation_addressed": "Simultaneously resolves HO7-AUDIT-01, HO7-AUDIT-02, and HO7-AUDIT-03 under strict GovernanceGate and 0 FP.",
+      "falsifiable_prediction": "Beats V6_L5_EXPANDED_13L, V5_L4, V4_L3, Random, and Universal CM across 4 modalities at <= 0.85x V6/CM actual ops and 0 FP.",
+      "expected_compute_cost": "Strictly lower than V6 and Universal CM (<= 0.85x total actual ops).",
+      "potential_failure_modes": [
+        "Interference between aggressive pruning and synergy discovery",
+        "Component overhead outweighing marginal gains"
+      ],
+      "measurable_advantage": "Dominates capability, cross-modality generalization, and compute efficiency simultaneously with zero hardcoded bundles.",
+      "disproving_experiment": "Any leave-one-component-out ablation matches/beats V7_E at <= ops, or V7_E fails <= 0.85x compute gate, or FP > 0.",
+      "flags": {
+        "auto_synergy": true,
+        "budget_pacer": true,
+        "modality_diag": true,
+        "backward_pruner": true
+      }
+    }
+  },
+  "confirmatory_domains": [
+    "grid_2d_cellular_planning",
+    "tree_dag_structural_reasoning",
+    "string_grammar_error_correction",
+    "adversarial_nonstationary",
+    "causal_counterfactual"
+  ],
+  "validation_domains": [
+    "val_grid_2d",
+    "val_tree_dag",
+    "val_string_grammar",
+    "discrete_signal_filtering"
+  ],
+  "primary_endpoints": {
+    "E1_V7E_vs_V6_EXPANDED_13L": {
+      "sesoi": 0.03,
+      "max_ops_ratio": 0.85,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    },
+    "E2_V7E_vs_V6_NATIVE_1D_NONLIST": {
+      "sesoi": 0.4,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    },
+    "E3_V7E_vs_V5_EXPANDED_13L": {
+      "sesoi": 0.08,
+      "max_ops_ratio": 0.85,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    },
+    "E4_V7E_vs_UNIVERSAL_CM": {
+      "sesoi": 0.2,
+      "max_ops_ratio": 0.9,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    }
+  },
+  "source_sha256": {
+    "cain/meta_evo_v7/domains_multimodal_v7.py": "e603c5368294446256fd217f1167e5770e9ea9b66e96949947b5919f398f8cb0",
+    "cain/meta_evo_v7/multimodal_engine_v7.py": "20dfa29eb91f4d3da61adeca63d895c192dd39029a58344067f88be9dd149d2b",
+    "cain/meta_evo_v7/v7_architectures.py": "3cb73f7e29b430637d787854266dad445b8f3ea8597fc0b928e8195b21e682cd",
+    "cain/meta_evo_v7/phase_rsi_ho8_confirmatory.py": "3f7b18372740ca09940a10e69593a3d7519ff2c10f54dfca989cbe0e2a99cf64"
+  }
+}

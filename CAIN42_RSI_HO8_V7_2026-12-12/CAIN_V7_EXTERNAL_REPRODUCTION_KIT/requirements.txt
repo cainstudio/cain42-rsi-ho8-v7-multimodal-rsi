@@ -1,0 +1,1 @@
+# ZERO third-party Python packages required! Python 3.11+ stdlib + openssl CLI only.

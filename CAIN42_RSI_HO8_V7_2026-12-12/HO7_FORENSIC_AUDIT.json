@@ -1,0 +1,103 @@
+{
+  "schema": "cain42.ho7_independent_forensic_audit.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "audited_at_utc": "2026-12-12T06:46:57Z",
+  "ho7_offline_verifier_rc": 0,
+  "ho7_offline_verifier_summary": "OVERALL: PASS (18/18)",
+  "external_sectigo_tsa_times": {
+    "RSI_HO7": "Dec 12 06:34:18 2026 GMT",
+    "RSI_HO7_6GEN": "Dec 12 06:35:41 2026 GMT"
+  },
+  "recomputed_endpoints": {
+    "L5_vs_best_L4_solve": [
+      0.116554,
+      0.060035,
+      0.173073
+    ],
+    "L5_vs_best_L4_ops_ratio": 0.6246,
+    "L5_vs_L3_Q1_solve": [
+      0.34741,
+      0.231965,
+      0.462855
+    ],
+    "L5_vs_Universal_CM_solve": [
+      0.563626,
+      0.538021,
+      0.589231
+    ],
+    "total_fp_across_240_ho7_runs": 0,
+    "total_fp_across_120_6gen_runs": 0,
+    "6gen_V6_vs_V5_ops_ratio": 1.3374
+  },
+  "per_domain_L5_vs_L4_breakdown": {
+    "dynamic": {
+      "L5": 0.5708,
+      "L4_M3": 0.5292,
+      "diff": 0.0417
+    },
+    "automata_pattern": {
+      "L5": 0.9115,
+      "L4_M3": 0.7969,
+      "diff": 0.1146
+    },
+    "symbolic_logic_boolean": {
+      "L5": 0.974,
+      "L4_M3": 0.8958,
+      "diff": 0.0781
+    },
+    "physics_conservation_ode": {
+      "L5": 0.9479,
+      "L4_M3": 0.7812,
+      "diff": 0.1667
+    },
+    "information_theory_coding": {
+      "L5": 0.8385,
+      "L4_M3": 0.7135,
+      "diff": 0.125
+    },
+    "optimization_scheduling": {
+      "L5": 0.9531,
+      "L4_M3": 0.8177,
+      "diff": 0.1354
+    },
+    "causal_counterfactual": {
+      "L5": 0.9844,
+      "L4_M3": 0.8542,
+      "diff": 0.1302
+    },
+    "program_transformation": {
+      "L5": 0.8385,
+      "L4_M3": 0.7396,
+      "diff": 0.099
+    },
+    "adversarial_nonstationary": {
+      "L5": 0.9479,
+      "L4_M3": 0.7708,
+      "diff": 0.1771
+    }
+  },
+  "critical_limitations_and_uncertainties_for_V7": [
+    {
+      "id": "HO7-AUDIT-01-HARDCODED-REGIME-BUNDLE",
+      "severity": "ARCHITECTURAL_LIMITATION_ADDRESSED_IN_V7",
+      "confirmed_in_source": true,
+      "finding": "V6's L5_PREDICTIVE_META_CONTROLLER contained an operator-specified 4-lever Regime-A bundle (`el_fail_fast`, `el_semantic_dedup`, `el_stage1_beam_abstraction`, `el_two_stage_compositional_synth`). While validated fairly under hidden-eval & 0 FP, an adversarial reviewer will rightly ask whether an ONLINE SYNERGY DISCOVERER with ZERO hardcoded bundles can discover optimal couplings autonomously!"
+    },
+    {
+      "id": "HO7-AUDIT-02-SINGLE-MODALITY-SUBSTRATE",
+      "severity": "GENERALIZATION_LIMITATION_ADDRESSED_IN_V7",
+      "finding": "All 15 V6 domains operated on 1D integer lists or KSR-81R graphs. V6's L5 advantage spans all 9 1D/dynamic unseen domains (+0.07 to +0.18 per domain), but V6 has NEVER been tested on structurally incompatible non-list modalities (2D grids/planning, recursive trees/ASTs, symbolic string error-correction)."
+    },
+    {
+      "id": "HO7-AUDIT-03-6GEN-COMPUTE-OVERSHOOT",
+      "severity": "COMPUTE_EFFICIENCY_LIMITATION_ADDRESSED_IN_V7",
+      "finding": "In RSI-HO7-6GEN, V6 spent 1.3374x V5's actual ops (53,595 vs 40,075) and 1.250x V4's ops, failing strict E2/E3 <=1.00x compute parity gates despite huge capability gains (+0.463 vs V5, +0.637 vs V4)."
+    },
+    {
+      "id": "HO7-AUDIT-04-ZERO-EXTERNAL-REPLICATIONS",
+      "severity": "UNRESOLVED_EXTERNAL_GATE",
+      "finding": "0 unaffiliated external live replications completed yet."
+    }
+  ]
+}

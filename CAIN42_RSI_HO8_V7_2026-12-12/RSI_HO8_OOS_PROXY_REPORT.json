@@ -1,0 +1,149 @@
+{
+  "schema": "cain42.rsi_ho8_oos_proxy_validation_report.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "completed_utc": "2026-12-12T07:36:00Z",
+  "elapsed_sec": 23.69,
+  "verdict": "OOS_STRUCTURAL_PROXY_NOT_SUPPORTED",
+  "preregistration_sha256": "8961627c8efdf0ef20a21856e85b78c0c794081bf9eecd84a49f60b36169ddb4",
+  "sectigo_tsr": {
+    "verified": true,
+    "tsa": "https://timestamp.sectigo.com",
+    "tsr_file": "RSI_HO8_OOS_PROXY_PREREGISTRATION.tsr"
+  },
+  "proxy_top1_id": "OOS_10_BALANCED_OOS_SYN3_PACED",
+  "oracle_top1_solve_id": "OOS_10_BALANCED_OOS_SYN3_PACED",
+  "oracle_top1_util_id": "OOS_10_BALANCED_OOS_SYN3_PACED",
+  "top1_exact_match_solve": true,
+  "top1_exact_match_util": true,
+  "top1_regret_solve": 0.0,
+  "spearman_rho_solve": 0.721212,
+  "spearman_rho_util": 0.781818,
+  "total_false_positives": 0,
+  "proxy_vs_oracle_table": [
+    {
+      "arch_id": "OOS_10_BALANCED_OOS_SYN3_PACED",
+      "proxy_score": 0.820447,
+      "oracle_mean_solve": 0.908333,
+      "oracle_utility": 0.877448,
+      "oracle_mean_ops": 18531.25
+    },
+    {
+      "arch_id": "OOS_09_SYN2_TRIAGE_PRUNE_4G",
+      "proxy_score": 0.722594,
+      "oracle_mean_solve": 0.727083,
+      "oracle_utility": 0.699096,
+      "oracle_mean_ops": 16792.25
+    },
+    {
+      "arch_id": "OOS_08_UNPACED_DUAL_DISCOVERY",
+      "proxy_score": 0.653527,
+      "oracle_mean_solve": 0.902083,
+      "oracle_utility": 0.85892,
+      "oracle_mean_ops": 25897.92
+    },
+    {
+      "arch_id": "OOS_07_MODALITY_PACED_NO_SYN",
+      "proxy_score": 0.528981,
+      "oracle_mean_solve": 0.84375,
+      "oracle_utility": 0.810753,
+      "oracle_mean_ops": 19798.08
+    },
+    {
+      "arch_id": "OOS_06_SYNERGY_ONLY_PACED",
+      "proxy_score": 0.508277,
+      "oracle_mean_solve": 0.76875,
+      "oracle_utility": 0.735838,
+      "oracle_mean_ops": 19747.08
+    },
+    {
+      "arch_id": "OOS_05_MODALITY_ONLY_WIDE",
+      "proxy_score": 0.463527,
+      "oracle_mean_solve": 0.85,
+      "oracle_utility": 0.809367,
+      "oracle_mean_ops": 24379.58
+    },
+    {
+      "arch_id": "OOS_03_PREMATURE_STOP_TRIAGE",
+      "proxy_score": 0.264506,
+      "oracle_mean_solve": 0.585417,
+      "oracle_utility": 0.568485,
+      "oracle_mean_ops": 10159.17
+    },
+    {
+      "arch_id": "OOS_02_WIDE_UNPACED_1L",
+      "proxy_score": 0.141033,
+      "oracle_mean_solve": 0.775,
+      "oracle_utility": 0.720761,
+      "oracle_mean_ops": 32543.5
+    },
+    {
+      "arch_id": "OOS_04_AGGRESSIVE_PRUNE_SYN",
+      "proxy_score": 0.053407,
+      "oracle_mean_solve": 0.345833,
+      "oracle_utility": 0.301275,
+      "oracle_mean_ops": 26734.75
+    },
+    {
+      "arch_id": "OOS_01_TINY_BLIND_GREEDY",
+      "proxy_score": -0.315633,
+      "oracle_mean_solve": 0.0,
+      "oracle_utility": -0.012604,
+      "oracle_mean_ops": 7562.67
+    }
+  ],
+  "confirmatory_24_fresh_drand_seeds": {
+    "OOS_PROXY_TOP1": {
+      "arch_id": "OOS_10_BALANCED_OOS_SYN3_PACED",
+      "mean_solve": 0.896875,
+      "mean_ops": 18684.92,
+      "fp": 0
+    },
+    "UNIVERSAL_MM_CM_NONREC": {
+      "mean_solve": 0.728125,
+      "mean_ops": 25001.0,
+      "fp": 0
+    },
+    "RANDOM_OOS_PICK": {
+      "mean_solve": 0.691667,
+      "mean_ops": 20304.58,
+      "fp": 0
+    },
+    "contrast_proxy_vs_cm": {
+      "diff": 0.16875,
+      "ci95": [
+        0.109003,
+        0.228497
+      ],
+      "p_raw": 2.552898214325836e-09,
+      "p_holm": 1e-08,
+      "wins_losses_ties": [
+        20,
+        4,
+        0
+      ],
+      "ops_ratio": 0.7474,
+      "passed": false
+    },
+    "contrast_proxy_vs_random_oos": {
+      "diff": 0.205208,
+      "ci95": [
+        0.069567,
+        0.34085
+      ],
+      "p_raw": 0.000873614144022967,
+      "p_holm": 0.00087361,
+      "wins_losses_ties": [
+        15,
+        3,
+        6
+      ]
+    }
+  },
+  "gates": {
+    "pass_top1": true,
+    "pass_spearman_rho": true,
+    "pass_confirmatory_vs_cm": false,
+    "overall_pass": false
+  }
+}

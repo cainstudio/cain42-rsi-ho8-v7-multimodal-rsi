@@ -1,0 +1,135 @@
+{
+  "schema": "cain42.rsi_ho8_oos_proxy_validation_preregistration.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "created_utc": "2026-12-12T07:35:37Z",
+  "drand_beacon": {
+    "source": "drand_public_latest",
+    "round": 6720997,
+    "randomness": "23e7afd168baa08ccadd8c6ad1fe305a28753e54f507a4c666a3bf44bb5f720d"
+  },
+  "oos_pool_size": 10,
+  "oos_architectures": [
+    {
+      "id": "OOS_01_TINY_BLIND_GREEDY",
+      "screen_width": 3,
+      "synergy_order": 0,
+      "modality_triage": false,
+      "memo_paced": false,
+      "early_stop_thresh": 0.5,
+      "prune_mode": "aggressive",
+      "max_gens_active": 3
+    },
+    {
+      "id": "OOS_02_WIDE_UNPACED_1L",
+      "screen_width": 13,
+      "synergy_order": 0,
+      "modality_triage": false,
+      "memo_paced": false,
+      "early_stop_thresh": 1.01,
+      "prune_mode": "none",
+      "max_gens_active": 6
+    },
+    {
+      "id": "OOS_03_PREMATURE_STOP_TRIAGE",
+      "screen_width": 5,
+      "synergy_order": 0,
+      "modality_triage": true,
+      "memo_paced": true,
+      "early_stop_thresh": 0.5,
+      "prune_mode": "none",
+      "max_gens_active": 3
+    },
+    {
+      "id": "OOS_04_AGGRESSIVE_PRUNE_SYN",
+      "screen_width": 6,
+      "synergy_order": 2,
+      "modality_triage": false,
+      "memo_paced": false,
+      "early_stop_thresh": 0.75,
+      "prune_mode": "aggressive",
+      "max_gens_active": 5
+    },
+    {
+      "id": "OOS_05_MODALITY_ONLY_WIDE",
+      "screen_width": 10,
+      "synergy_order": 0,
+      "modality_triage": true,
+      "memo_paced": false,
+      "early_stop_thresh": 1.01,
+      "prune_mode": "none",
+      "max_gens_active": 6
+    },
+    {
+      "id": "OOS_06_SYNERGY_ONLY_PACED",
+      "screen_width": 6,
+      "synergy_order": 2,
+      "modality_triage": false,
+      "memo_paced": true,
+      "early_stop_thresh": 0.875,
+      "prune_mode": "none",
+      "max_gens_active": 6
+    },
+    {
+      "id": "OOS_07_MODALITY_PACED_NO_SYN",
+      "screen_width": 7,
+      "synergy_order": 0,
+      "modality_triage": true,
+      "memo_paced": true,
+      "early_stop_thresh": 0.875,
+      "prune_mode": "none",
+      "max_gens_active": 6
+    },
+    {
+      "id": "OOS_08_UNPACED_DUAL_DISCOVERY",
+      "screen_width": 11,
+      "synergy_order": 2,
+      "modality_triage": true,
+      "memo_paced": false,
+      "early_stop_thresh": 1.01,
+      "prune_mode": "none",
+      "max_gens_active": 6
+    },
+    {
+      "id": "OOS_09_SYN2_TRIAGE_PRUNE_4G",
+      "screen_width": 7,
+      "synergy_order": 2,
+      "modality_triage": true,
+      "memo_paced": true,
+      "early_stop_thresh": 0.75,
+      "prune_mode": "conservative_gen5",
+      "max_gens_active": 4
+    },
+    {
+      "id": "OOS_10_BALANCED_OOS_SYN3_PACED",
+      "screen_width": 9,
+      "synergy_order": 3,
+      "modality_triage": true,
+      "memo_paced": true,
+      "early_stop_thresh": 0.9,
+      "prune_mode": "conservative_gen5",
+      "max_gens_active": 6
+    }
+  ],
+  "proxy_p2_seeds": [
+    1019843240,
+    1019843258
+  ],
+  "oracle_n_seeds": 12,
+  "confirmatory_n_seeds": 24,
+  "pass_criteria": {
+    "top1_match_or_regret_le": 0.015,
+    "min_spearman_rho": 0.7,
+    "confirmatory_vs_cm_min_diff": 0.2,
+    "confirmatory_vs_cm_max_ops_ratio": 1.1,
+    "max_fp": 0,
+    "alpha_holm": 0.05
+  },
+  "falsifier": "Proxy Top-1 at chance (or rho < 0.40) OR Proxy-Selected Winner fails to beat CM at <= 1.10x actual ops.",
+  "source_sha256": {
+    "cain/meta_evo_v7/domains_multimodal_v7.py": "e603c5368294446256fd217f1167e5770e9ea9b66e96949947b5919f398f8cb0",
+    "cain/meta_evo_v7/multimodal_engine_v7.py": "20dfa29eb91f4d3da61adeca63d895c192dd39029a58344067f88be9dd149d2b",
+    "cain/meta_evo_v7/v7_architectures.py": "3cb73f7e29b430637d787854266dad445b8f3ea8597fc0b928e8195b21e682cd",
+    "cain/meta_evo_v7/phase_rsi_ho8_oos_proxy.py": "76167acef97bb84dde35315f1938782149802e206dd0454006936ebdd7d1c5be"
+  }
+}

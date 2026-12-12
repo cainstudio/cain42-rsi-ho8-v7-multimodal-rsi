@@ -1,0 +1,80 @@
+{
+  "schema": "cain42.rsi_ho8_6gen_efficiency_preregistration.v1",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "created_utc": "2026-12-12T07:35:10Z",
+  "drand_beacon": {
+    "source": "drand_public_latest",
+    "round": 6720996,
+    "randomness": "e8bbe10f1f0aa2256cd7d2081fb224a11a2451f77689576f72d62574fea279b1"
+  },
+  "n_seeds": 24,
+  "seeds": [
+    3001146675,
+    3001147976,
+    3001149277,
+    3001150578,
+    3001151879,
+    3001153180,
+    3001154481,
+    3001155782,
+    3001157083,
+    3001158384,
+    3001159685,
+    3001160986,
+    3001162287,
+    3001163588,
+    3001164889,
+    3001166190,
+    3001167491,
+    3001168792,
+    3001170093,
+    3001171394,
+    3001172695,
+    3001173996,
+    3001175297,
+    3001176598
+  ],
+  "n_gens": 6,
+  "task_budget": 650,
+  "meta_budget_per_gen": 5200,
+  "library_empty_invariant": true,
+  "arms": [
+    "V7_E_CONSOLIDATED_6GEN",
+    "V6_L5_EXPANDED_6GEN",
+    "V5_L4_EXPANDED_6GEN",
+    "FIRST_ORDER_STATIC_P0_6GEN",
+    "UNIVERSAL_MM_CM_NONREC_6GEN"
+  ],
+  "primary_endpoints": {
+    "G1_V7E_6GEN_COMPOUNDING": {
+      "min_gain": 0.35,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    },
+    "G2_V7E_vs_V6_SOLVE_AND_COMPUTE": {
+      "min_diff": 0.03,
+      "max_ops_ratio": 0.8,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    },
+    "G3_V7E_vs_V5_SOLVE_AND_COMPUTE": {
+      "min_diff": 0.08,
+      "max_ops_ratio": 0.85,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    },
+    "G4_V7E_vs_CM_SOLVE_AND_COMPUTE": {
+      "min_diff": 0.2,
+      "max_ops_ratio": 0.85,
+      "max_fp": 0,
+      "alpha_holm": 0.05
+    }
+  },
+  "source_sha256": {
+    "cain/meta_evo_v7/domains_multimodal_v7.py": "e603c5368294446256fd217f1167e5770e9ea9b66e96949947b5919f398f8cb0",
+    "cain/meta_evo_v7/multimodal_engine_v7.py": "20dfa29eb91f4d3da61adeca63d895c192dd39029a58344067f88be9dd149d2b",
+    "cain/meta_evo_v7/v7_architectures.py": "3cb73f7e29b430637d787854266dad445b8f3ea8597fc0b928e8195b21e682cd",
+    "cain/meta_evo_v7/phase_rsi_ho8_6gen_eff.py": "99fd7c20c10401c5227fb2f3e5784e75319b505ae246df7b7f1d32dea80dce68"
+  }
+}
