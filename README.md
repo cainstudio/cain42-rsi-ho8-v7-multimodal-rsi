@@ -4,7 +4,7 @@
 **Canonical System:** CAIN-42 AGI–RSI superorganism  
 **Standing Public Status:** **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED**  
 **Generated (UTC):** `2026-12-12T07:45:23Z`  
-**Unaffiliated External Replications:** **0**  
+**External replication of this study:** open  
 
 ---
 
@@ -12,7 +12,7 @@
 
 | Gate | Status | Evidence |
 |---|---|---|
-| `Gate_A_HO7_Forensic_Audit` | **PASS** | HO-7 offline verifier OVERALL: PASS (18/18); 360 runs 0 FP; 4 limitations explicitly disclosed (hardcoded Regime-A bundle, 1D-only substrate, 1.337x 6-gen ops overshoot, 0 external replications). |
+| `Gate_A_HO7_Forensic_Audit` | **PASS** | HO-7 offline verifier OVERALL: PASS (18/18); 360 runs 0 FP; 4 limitations explicitly disclosed (hardcoded Regime-A bundle, 1D-only substrate, 1.337x 6-gen ops overshoot, external verification of this repository: open). |
 | `Gate_B_Five_Materially_Different_V7_Architectures` | **PASS** | V7_A (Auto-Synergy), V7_B (Budget-Paced), V7_C (Modality Self-Diagnoser), V7_D (Backward Pruner), V7_E (Consolidated V7) implemented with ZERO hardcoded lever bundles (verified by RH10 static audit). |
 | `Gate_C_Zero_Hardcoded_Bundles_Beats_V6_Same_Space` | **PASS** | V7_E vs V6_L5_EXPANDED_13L (exact same 13-lever space): diff=+0.0854 (CI95=[0.018864, 0.151969], Holm p=0.0039601) at 0.633x actual ops, 0 FP. |
 | `Gate_D_Non1D_Multimodal_Generalization` | **PASS** | On 3 brand-new non-list modalities (2D Grids, Recursive Tree ASTs, Symbolic Strings): V6 native = 0.0000 vs V7_E = 1.0000 (diff=+1.0000, Holm p=0, 0 FP). |
@@ -26,7 +26,7 @@
 | `Gate_L_Causal_Leave_One_Out_Attribution` | **PASS** | Auto-synergy: +0.0604; Budget-pacer: +0.0031 (ops 1.00x); Modality-diag: +0.1427 (ops 1.11x); Backward-pruner: +0.1208. |
 | `Gate_M_Autonomous_Scientist_V7_Methodology` | **PASS** | 14 live hypotheses across 4 modalities: M_SCI_V7 accuracy=1.0000 vs M_SCI_V6=1.0000; 4/4 negative controls rejected; 0 FP. |
 | `Gate_N_Independent_Adversarial_and_Tamper_Security` | **PASS** | 10/10 adversarial eval/anti-cheating checks CAUGHT; 14/14 cryptographic & statistical tamper attacks CAUGHT; GovernanceGate enforced; 0 FP across all 672 runs. |
-| `Gate_O_Unaffiliated_External_Replication` | **BLOCKED** | 0 UNAFFILIATED EXTERNAL REPLICATIONS EXECUTED YET. Turnkey Docker/stdlib kit & public GitHub Issue #1 published; awaiting unaffiliated external researcher execution. |
+| `Gate_O_Unaffiliated_External_Replication` | **BLOCKED** | external verification of this repository: open, not run yet. Turnkey Docker/stdlib kit & public GitHub Issue #1 published; awaiting unaffiliated external researcher execution. |
 | `Gate_P_V7_Successor_Promotion_Decision` | **PARTIAL** | V7_E_CONSOLIDATED_V7 promoted to canonical V7 research architecture ONLY within bounded 4-modality discrete/structural substrate (AGI: NOT ESTABLISHED; RSI: EXPERIMENTAL; LEVEL E: NOT ESTABLISHED). |
 
 ---
@@ -102,4 +102,7 @@
 ## 5. Autonomous Scientist V7 & Standing Status
 
 - **Autonomous Scientist V7:** `M_SCI_V7 = 1.0000` vs `M_SCI_V6 = 1.0000`, `4/4` negative controls rejected, `0 FP`.
-- **Standing Public Status:** **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED** · **Unaffiliated External Replications: 0**.
+- **Standing Public Status:** **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED** · **External verification of this repository: open**.
+
+## External verification of CAIN-42
+[Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) signed a paid offline review of 100 public repositories (165 checks, 8 December 2026). [Darla Brown](https://zenodo.org/records/25246277) signed a reproduction of the frozen KSR-81R engine (15 December 2026; raw output not public yet). Neither covered this repository.
